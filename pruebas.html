@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pruebas de los motores</title>
+<style>
+  body { font: 16px/1.5 Arial, sans-serif; margin: 32px auto; max-width: 1100px; padding: 0 20px; color: #121212; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 8px 14px 8px 0; border-bottom: 1px solid #ccc; vertical-align: top; }
+  td:nth-child(3), td:nth-child(4) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .falla { color: #b81a13; font-weight: 700; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<h1>Pruebas de los motores</h1>
+<p>Mide la geometría terminada, con las bielas de CAD, grado por grado durante las dos vueltas del ciclo.</p>
+<p id="resumen" role="status">Midiendo…</p>
+<table>
+  <thead><tr><th>Motor</th><th>Qué se comprueba</th><th>Resultado</th><th>Esperado</th><th></th></tr></thead>
+  <tbody id="filas"></tbody>
+</table>
+<script type="module" src="pruebas.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ford T y EcoBoost</title>
+<meta property="og:image" content="https://gonzalojbonifacio.github.io/ford-t-vs-ecoboost/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:url" content="https://gonzalojbonifacio.github.io/ford-t-vs-ecoboost/">
+<meta name="description" content="Un cilindro del Ford T de 1908 y uno del EcoBoost de 2012, en 3D y a la misma escala, comparados por cómo se fabrican y se arman.">
+<meta property="og:title" content="Dos cilindros, un siglo de manufactura">
+<meta property="og:description" content="Ford T de 1908 y EcoBoost de 2012, en 3D y a la misma escala, comparados por cómo se fabrican y se arman.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f0b51c' d='M0 0h16v32H0z'/%3E%3Cpath fill='%231546c4' d='M16 0h16v32H16z'/%3E%3Cpath fill='%23fff' d='M8 6h16v11H8z'/%3E%3Cpath fill='%23121212' d='M8 8h16v2H8zM8 12h16v1H8zM14 17h4v10h-4z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<header>
+  <h1 data-t="h1">Dos cilindros, un siglo de manufactura</h1>
+  <p data-t="bajada">Uno del Ford T de 1908 y uno del EcoBoost de 2012, a la misma escala. Arrastra para girarlos y toca una pieza para ver cómo se hacía y cómo se hace.</p>
+  <a id="idioma" href="?idioma=en" lang="en" data-t="idioma">English</a>
+</header>
+
+<main>
+<div id="taller">
+<section id="escena" aria-label="Comparación en 3D" data-t-aria="escena">
+  <div class="campo t" aria-hidden="true"><span>1908</span></div>
+  <div class="campo eco" aria-hidden="true"><span>2012</span></div>
+  <canvas id="lienzo" aria-label="Los dos motores en movimiento. Los controles de abajo permiten separarlos y elegir piezas." data-t-aria="lienzo"></canvas>
+  <svg id="lineas" aria-hidden="true"></svg>
+  <div id="rotulos"></div>
+  <div class="nombre t"><h2 data-t="nombreT">Ford T</h2><p data-t="medidasT">95,25 × 101,6 mm</p><p data-t="potenciaT"><b>5 hp</b> por cilindro</p></div>
+  <div class="nombre eco"><h2>EcoBoost</h2><p data-t="medidasEco">71,9 × 82,0 mm</p><p data-t="potenciaEco"><b>41 hp</b> por cilindro</p></div>
+  <p id="aviso" role="status">Cargando los motores…</p>
+</section>
+
+<section id="mandos" aria-label="Controles" data-t-aria="mandos">
+  <div class="grupo" role="group" aria-label="Qué motor ver" data-t-aria="vista">
+    <button id="ver-ambos" data-vista="ambos" aria-pressed="true" data-t="ambos">Ambos</button>
+    <button id="ver-t" data-vista="t" aria-pressed="false" data-t="nombreT">Ford T</button>
+    <button id="ver-eco" data-vista="eco" aria-pressed="false">EcoBoost</button>
+  </div>
+  <label for="separar"><span data-t="separar">Separar piezas</span> <input id="separar" type="range" min="0" max="100" value="0"></label>
+  <label for="velocidad"><span data-t="velocidad">Velocidad</span> <input id="velocidad" type="range" min="4" max="140" value="38"></label>
+  <button id="marcha">Pausar</button>
+  <button id="armar" class="fuerte" data-t="armar">Armar paso a paso</button>
+</section>
+<nav id="piezas" aria-label="Piezas" data-t-aria="piezas"></nav>
+
+<section id="ficha" aria-label="Pieza elegida" data-t-aria="ficha" aria-live="polite" hidden></section>
+</div>
+
+<section class="banda linea">
+  <div class="dentro">
+    <div class="dato"><strong>−62%</strong><p data-t="dato">del tiempo de armado del motor, al pasar de un puesto fijo a una línea en movimiento en noviembre de 1913.</p></div>
+    <div>
+      <h2 data-t="h2linea">El salto no vino de una pieza nueva, sino de cómo se armaba</h2>
+      <div id="tiempos"></div>
+      <p class="nota" data-t="notaLinea">Minutos de armado por unidad, en 1913 y 1914. Fuente: <a href="https://www.construction-physics.com/p/ford-and-the-birth-of-the-model-t">Construction Physics</a>, que además cita una tolerancia típica de 1/64 de pulgada (0,4 mm) para el Ford T.</p>
+    </div>
+  </div>
+
+  <div class="dentro" id="cuenta">
+    <div>
+      <h2 data-t="h2cuenta">¿Cuánta gente hacía falta?</h2>
+      <p class="texto" data-t="textoCuenta">Elige la demanda y el turno. El takt es cada cuánto tiene que salir un motor, y de ahí sale cuánta gente necesita el armado.</p>
+      <label for="motores"><span data-t="motores">Motores por día</span> <input id="motores" type="range" min="50" max="1000" step="10" value="600"> <output id="motores-valor" for="motores"></output></label>
+      <label for="horas"><span data-t="horas">Horas por turno</span> <input id="horas" type="range" min="6" max="10" step="0.5" value="8"> <output id="horas-valor" for="horas"></output></label>
+      <label for="balance"><span data-t="balance">Balance de línea</span> <input id="balance" type="range" min="60" max="100" step="5" value="100"> <output id="balance-valor" for="balance"></output></label>
+      <p class="takt"><span data-t="takt">Takt</span> <strong id="takt-valor"></strong></p>
+    </div>
+    <div id="gente">
+      <h3><span data-t="puesto">En un puesto, 594 min</span> <b id="antes-valor"></b></h3>
+      <canvas id="antes-gente" aria-hidden="true"></canvas>
+      <h3 class="rojo"><span data-t="enLinea">En línea, 226 min</span> <b id="despues-valor"></b></h3>
+      <canvas id="despues-gente" aria-hidden="true"></canvas>
+      <p class="resultado" id="menos"></p>
+      <p class="nota" data-t="notaCuenta">Cada marca es una persona. Personas = minutos por motor × motores ÷ (minutos del turno × balance). La demanda y el turno son valores de ejemplo, y se supone que los minutos publicados son de trabajo por persona. Con los 170.211 autos <a href="https://en.wikipedia.org/wiki/Ford_Model_T">fabricados en 1913</a>, la diferencia sería de alrededor de un millón de horas de trabajo en un año.</p>
+    </div>
+  </div>
+</section>
+
+<section class="banda cifras">
+  <div class="dentro una">
+    <h2 data-t="h2cifras">Un tercio de la cilindrada, seis veces la potencia</h2>
+    <div class="ancho"><table>
+      <thead><tr><th scope="col" data-t="medida">Medida</th><th scope="col" data-t="nombreT">Ford T</th><th scope="col">EcoBoost 1.0</th></tr></thead>
+      <tbody id="tabla"></tbody>
+    </table></div>
+    <p class="nota" data-t="notaCifras">La potencia por litro y por cilindro son cálculos propios. Las piezas móviles son un recuento propio de pistones, bielas, cigüeñal, árboles de levas, válvulas y taqués. La compresión del Ford T cambió con los años: desde 1917 figura con 3,98 : 1.</p>
+  </div>
+</section>
+
+<section class="banda plano">
+  <div class="dentro">
+    <div>
+      <h2 data-t="h2plano">La pieza que resume el cambio: la biela</h2>
+      <p class="texto" data-t="textoPlano">Las dos bielas están modeladas en CAD paramétrico, y son las que se mueven en la vista 3D. La del EcoBoost tiene su plano de fabricación, con tolerancias geométricas.</p>
+      <p class="texto" data-t="avisoPlano">Es una propuesta, no un plano de Ford. Solo la distancia entre centros y el diámetro del perno salen de datos publicados.</p>
+      <p class="bajar">
+        <a id="plano-pdf" href="cad/plano-biela-ecoboost.pdf" data-en="cad/drawing-ecoboost-rod.pdf" data-t="bajarPdf">Plano (PDF)</a>
+        <a href="cad/biela-ecoboost.step" download data-t="bajarStep">Biela EcoBoost (STEP)</a>
+        <a href="cad/biela-ford-t.step" download data-t="bajarStepT">Biela Ford T (STEP)</a>
+      </p>
+    </div>
+    <a id="plano-enlace" href="cad/plano-biela-ecoboost.pdf"><img id="plano-img" src="cad/plano-biela-ecoboost.svg" data-en="cad/drawing-ecoboost-rod.svg" width="1260" height="891" loading="lazy" alt="Plano de la biela del EcoBoost con cotas, cortes y tolerancias geométricas"></a>
+  </div>
+  <div class="dentro tablas">
+    <div>
+      <h3 data-t="h3medidas">Las dos bielas</h3>
+      <div class="ancho"><table>
+        <thead><tr><th scope="col" data-t="medida">Medida</th><th scope="col" data-t="nombreT">Ford T</th><th scope="col">EcoBoost</th></tr></thead>
+        <tbody id="tabla-bielas"></tbody>
+      </table></div>
+    </div>
+    <div>
+      <h3 data-t="h3control">Qué controlar en cada biela</h3>
+      <div class="ancho"><table>
+        <thead><tr><th scope="col" data-t="caracteristica">Característica</th><th scope="col" data-t="tolerancia">Tolerancia propuesta</th><th scope="col" data-t="metodo">Cómo medirla</th><th scope="col" data-t="sigma">Desvío estándar máximo</th></tr></thead>
+        <tbody id="tabla-control"></tbody>
+      </table></div>
+      <p class="nota" data-t="notaControl">El desvío estándar máximo es el que da un Cpk de 1,33 con el proceso centrado: tolerancia total ÷ 8.</p>
+    </div>
+  </div>
+</section>
+
+<section class="banda conclusion">
+  <div class="dentro"><h2 data-t="h2conclusion">Conclusión</h2><div id="conclusion-texto"></div></div>
+</section>
+
+<section class="banda limites">
+  <div class="dentro">
+    <div>
+      <h2 data-t="h2limites">Qué es real y qué es aproximado</h2>
+      <ul>
+        <li data-t="real"><b>Publicado:</b> el diámetro y la carrera de los dos motores. En el Ford T, también la biela, los muñones, el perno, las válvulas, las levas y la puesta a punto. En el EcoBoost, el largo de la biela, el perno, los aros y el tazón del pistón.</li>
+        <li data-t="calculado"><b>Calculado:</b> el movimiento, y la altura de cada cámara para que dé la compresión publicada.</li>
+        <li data-t="aproximado"><b>Supuesto:</b> las demás medidas y formas, incluidas la alzada y la puesta a punto del EcoBoost. Se muestra un solo cilindro y falta el cárter inferior.</li>
+        <li data-t="propio"><b>Propio:</b> la secuencia de armado, las tolerancias del plano y las lecturas de manufactura.</li>
+      </ul>
+      <h3 data-t="h3pendientes">Datos todavía por confirmar</h3>
+      <ul id="pendientes"></ul>
+    </div>
+    <div>
+      <h3 data-t="h3fuentes">Fuentes</h3>
+      <ul id="fuentes"></ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<script type="module" src="cuenta.js"></script>
+<script type="module" src="escena.js"></script>
+</body>
+</html>

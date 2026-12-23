@@ -1,0 +1,268 @@
+{
+  "pagina": {
+    "titulo": "Model T and EcoBoost",
+    "h1": "Two cylinders, a century of manufacturing",
+    "bajada": "One from the 1908 Ford Model T and one from the 2012 EcoBoost, at the same scale. Drag to rotate them, and pick a part to see how it was made then and now.",
+    "idioma": "Español",
+    "nombreT": "Model T",
+    "medidasT": "95.25 × 101.6 mm",
+    "potenciaT": "<b>5 hp</b> per cylinder",
+    "medidasEco": "71.9 × 82.0 mm",
+    "potenciaEco": "<b>41 hp</b> per cylinder",
+    "ambos": "Both",
+    "separar": "Pull apart",
+    "velocidad": "Speed",
+    "armar": "Assemble step by step",
+    "dato": "engine assembly time, after moving from a single bench to a moving line in November 1913.",
+    "h2linea": "The leap did not come from a new part, but from how the engine was put together",
+    "notaLinea": "Assembly minutes per unit, 1913 and 1914. Source: <a href=\"https://www.construction-physics.com/p/ford-and-the-birth-of-the-model-t\">Construction Physics</a>, which also gives a typical Model T tolerance of 1/64 inch (0.4 mm).",
+    "h2cuenta": "How many people did it take?",
+    "textoCuenta": "Set the demand and the shift. The takt is how often an engine has to be finished, and it tells you how many people the assembly work needs.",
+    "motores": "Engines per day",
+    "horas": "Hours per shift",
+    "balance": "Line balance",
+    "takt": "Takt",
+    "puesto": "At a single bench, 594 min",
+    "enLinea": "On the line, 226 min",
+    "notaCuenta": "Each mark is one person. People = minutes per engine × engines ÷ (shift minutes × balance). The demand and shift are example values, and the published minutes are assumed to be labor minutes. For the 170,211 cars <a href=\"https://en.wikipedia.org/wiki/Ford_Model_T\">built in 1913</a>, the difference would be about one million labor hours in a year.",
+    "h2cifras": "A third of the displacement, six times the power",
+    "medida": "Measure",
+    "notaCifras": "Power per liter and per cylinder are calculated here. The moving parts are a count made for this page: pistons, rods, crankshaft, camshafts, valves and tappets. Model T compression changed over the years: from 1917 it is listed as 3.98 : 1.",
+    "h2plano": "The part that sums up the change: the connecting rod",
+    "textoPlano": "Both rods are modeled in parametric CAD, and they are the ones moving in the 3D view. The EcoBoost rod has its own manufacturing drawing with geometric tolerances.",
+    "avisoPlano": "This is a proposal, not a Ford drawing. Only the center distance and the pin diameter come from published data.",
+    "h3medidas": "The two rods",
+    "h3control": "What to check on every rod",
+    "caracteristica": "Characteristic",
+    "tolerancia": "Proposed tolerance",
+    "metodo": "How to measure it",
+    "sigma": "Max. standard deviation",
+    "notaControl": "The maximum standard deviation is the one that gives a Cpk of 1.33 with a centered process: total tolerance ÷ 8.",
+    "bajarPdf": "Drawing (PDF)",
+    "bajarStep": "EcoBoost rod (STEP)",
+    "bajarStepT": "Model T rod (STEP)",
+    "h2conclusion": "Conclusion",
+    "h2limites": "What is real and what is approximate",
+    "real": "<b>Published:</b> bore and stroke of both engines. For the Model T, also the rod, journals, pin, valves, cams and valve timing. For the EcoBoost, the rod length, pin, rings and piston bowl.",
+    "calculado": "<b>Calculated:</b> the motion, and the height of each combustion chamber so that it gives the published compression.",
+    "aproximado": "<b>Assumed:</b> all other dimensions and shapes, including EcoBoost valve lift and timing. Only one cylinder is shown, and the oil pan is missing.",
+    "propio": "<b>Proposed here:</b> the assembly sequence, the tolerances on the drawing and the manufacturing notes.",
+    "h3fuentes": "Sources",
+    "h3pendientes": "Still to be confirmed"
+  },
+  "atributos": {
+    "escena": "3D comparison",
+    "lienzo": "The two engines in motion. The controls below let you pull them apart and pick parts.",
+    "mandos": "Controls",
+    "vista": "Which engine to show",
+    "piezas": "Parts",
+    "ficha": "Selected part",
+    "plano": "Drawing of the EcoBoost connecting rod with dimensions, sections and geometric tolerances"
+  },
+
+  "fuentes": {
+    "motorT": ["Wikipedia, Model T engine"],
+    "autoT": ["Wikipedia, Ford Model T"],
+    "catalogo": ["Model T catalog, 1908"],
+    "manual": ["Model T manual, 1919"],
+    "page": ["Pagé, The Model T Ford Car, 1917"],
+    "medidas": ["Model T encyclopedia, engine dimensions"],
+    "curso": ["Ford instruction course"],
+    "central": ["Model T Central, engine"],
+    "electrico": ["Model T Central, electrical system"],
+    "engineLabs": ["EngineLabs, Historic Engines"],
+    "potter": ["Construction Physics, B. Potter"],
+    "hojaFord": ["Official Ford spec sheet, 2012"],
+    "wards14": ["WardsAuto, chief engineer interview"],
+    "ttac": ["The Truth About Cars, technical analysis"],
+    "wikiEco": ["Wikipedia, EcoBoost engines"],
+    "reviewer": ["Motor Reviewer, 1.0 EcoBoost"],
+    "ks": ["Kolbenschmidt pistons, aftermarket"],
+    "pec": ["PEC rods, aftermarket"],
+    "kit": ["1.0 EcoBoost rebuild kit"],
+    "cometic": ["Cometic gasket, aftermarket"]
+  },
+
+  "ui": {
+    "coma": ".",
+    "t": "Model T",
+    "eco": "EcoBoost",
+    "min": "min",
+    "y": "and",
+    "sin3d": "This browser cannot show 3D graphics. The rest of the page still works.",
+    "falla": "Could not load {a}. Showing the placeholder shape.",
+    "paso": "Step {a} of {b}",
+    "anterior": "Back",
+    "siguiente": "Next",
+    "terminar": "Finish",
+    "armado": "Engine assembled",
+    "listo": "Done in {a} steps.",
+    "piezaAnterior": "Previous part",
+    "piezaSiguiente": "Next part",
+    "verTodo": "Show all",
+    "confirmar": "To be confirmed: {a}.",
+    "lectura": "Manufacturing view",
+    "pausar": "Pause",
+    "marchar": "Run",
+    "segundos": "{a} s",
+    "minutos": "{a} min",
+    "personas": "{a} people",
+    "menos": "{a} fewer people for the same output."
+  },
+
+  "piezas": [
+    {
+      "nombre": "Block",
+      "t": { "material": "Cast iron", "texto": "All four cylinders and the upper crankcase come out of a single casting." },
+      "eco": { "material": "Cast iron, open deck", "texto": "Cylinder walls 6 mm thick, with coolant up to the top edge." },
+      "cambio": "Casting everything together removes joints and assembly work. The modern block keeps the idea and takes it to thin walls, where a small core shift already means scrap."
+    },
+    {
+      "nombre": "Cylinder head",
+      "t": { "material": "Cast iron", "texto": "A removable cover held by 15 cap screws, with no moving parts inside." },
+      "eco": { "material": "Aluminum", "texto": "Houses the valves and includes a water-cooled integrated exhaust manifold." },
+      "cambio": "Integrating the manifold removes a part, a gasket and its bolts. In return, all the difficulty sits in one casting."
+    },
+    {
+      "nombre": "Head gasket",
+      "t": { "material": "Copper and asbestos", "texto": "Seals the joint between the block and the removable head." },
+      "eco": { "material": "Three-layer steel (aftermarket)", "texto": "It also has to seal the water jacket, which is open at the top.", "confirmar": "what the original factory gasket is like" },
+      "cambio": "A gasket only seals if both faces are flat. Flatness is the geometric tolerance that rules this joint."
+    },
+    {
+      "nombre": "Piston",
+      "t": { "material": "Cast iron", "texto": "The skirt measures 95.20 to 95.22 mm, for a 95.25 mm bore.", "confirmar": "clearance to the bore; sources range from 0.03 to 0.10 mm" },
+      "eco": { "material": "Aluminum", "texto": "It has a low-friction coating and a 43 mm bowl in the crown.", "confirmar": "clearance to the bore" },
+      "cambio": "For the same volume, iron weighs more than twice as much as aluminum. A light piston can run faster, but it adds a process: applying and checking the coating."
+    },
+    {
+      "nombre": "Piston rings",
+      "t": { "material": "Three per piston", "texto": "Two sit above the pin and one below, in grooves 6.35 mm high.", "confirmar": "the material" },
+      "eco": { "material": "Three per piston", "texto": "They are 1.0, 1.2 and 2.0 mm high: much thinner than the Model T rings.", "confirmar": "the material" },
+      "cambio": "Each ring belongs in its own groove. Mixing them up is a typical error that a poka-yoke prevents."
+    },
+    {
+      "nombre": "Connecting rod",
+      "t": { "material": "Forged vanadium steel", "texto": "177.8 mm between centers. A screw clamps the pin, and the rod splashes oil from the crankcase as it turns: there is no pump." },
+      "eco": { "material": "Forged", "texto": "137 mm between centers, running on a 20 mm pin.", "confirmar": "how the cap is separated" },
+      "cambio": "The distance between the two bores and their parallelism decide whether the piston runs true. That is why they are the critical dimensions on the drawing below."
+    },
+    {
+      "nombre": "Bearings",
+      "t": { "material": "Babbitt (white metal)", "texto": "Poured onto the part, then marked with Prussian blue and scraped until it fits." },
+      "eco": { "material": "Bearing shells", "texto": "Half shells that are bought finished and placed in their housing.", "confirmar": "the material and thickness" },
+      "cambio": "Scraping depends on the worker's hand. An interchangeable shell moves that precision into the purchased part and its inspection."
+    },
+    {
+      "nombre": "Crankshaft",
+      "t": { "material": "Forged vanadium steel", "texto": "Three main bearings for four cylinders, with ground 31.7 mm journals." },
+      "eco": { "material": "Cast iron", "texto": "Six counterweights and four main bearings for three cylinders." },
+      "cambio": "More supports and counterweights allow more load and speed, with more journals to grind and measure."
+    },
+    {
+      "nombre": "Camshaft",
+      "t": { "material": "Forged vanadium steel", "texto": "Just one, inside the block, with its eight cams in the same piece." },
+      "eco": { "material": "To be confirmed", "texto": "Two, on top of the head, each with its own variable timing.", "confirmar": "the material" },
+      "cambio": "Making the cams and the shaft as one piece fixes the timing for good: there is nothing to assemble wrong. With two camshafts, they also have to be timed to each other."
+    },
+    {
+      "nombre": "Timing drive",
+      "t": { "material": "Gears", "texto": "The cam gear is twice the size of the crank gear. They are lined up by their marks.", "confirmar": "the number of teeth (drawn with 24 and 48)" },
+      "eco": { "material": "Belt running in oil", "texto": "The first one in a Ford gasoline engine. Since 2019 a chain is used." },
+      "cambio": "One tooth off and the engine will not run properly. The timing mark is a critical characteristic of the process."
+    },
+    {
+      "nombre": "Valves",
+      "t": { "material": "Two per cylinder", "texto": "They sit in the block and open 5.6 mm upward. The gap between tappet and valve is 0.4 to 0.8 mm.", "confirmar": "the material" },
+      "eco": { "material": "Four per cylinder", "texto": "The cam pushes them directly, through a solid tappet.", "confirmar": "the dimensions and lift" },
+      "cambio": "Four valves let more air through, but they add seats, guides and springs to every cylinder."
+    },
+    {
+      "nombre": "Ignition",
+      "t": { "material": "Spark plug and magneto", "texto": "The flywheel magneto feeds four coils that make the spark." },
+      "eco": { "material": "Spark plug and coil", "texto": "The engine computer sets the spark timing and watches each cylinder for knock.", "confirmar": "the type of coil" },
+      "cambio": "The adjustment moved from the driver's hands to software. In the plant, that replaces a manual setting with an electrical test."
+    },
+    {
+      "nombre": "Air and fuel",
+      "t": { "material": "Float carburetor", "texto": "The engine draws in the mixture by itself, at atmospheric pressure." },
+      "eco": { "material": "Turbo and direct injection", "texto": "The turbo spins up to 248,000 rpm, and each injector sprays through six holes." },
+      "cambio": "A rotor at that speed needs fine balancing. It is a part Ford buys from a supplier (Continental) instead of making it."
+    },
+    {
+      "nombre": "Flywheel",
+      "t": { "material": "Iron with magnets", "texto": "It carries the 16 V-shaped magnets of the magneto. It was the first thing Ford built on a moving line." },
+      "eco": { "material": "Steel (to be confirmed)", "texto": "It is unbalanced on purpose, to do without a balance shaft.", "confirmar": "the material and the real shape of the imbalance" },
+      "cambio": "In both engines the flywheel does an extra job. Combining functions is the most direct way to cut the part count."
+    }
+  ],
+
+  "armado": {
+    "t": [
+      { "texto": "Set down the machined block." },
+      { "texto": "Scrape the babbitt until it fits." },
+      { "texto": "Fit the crankshaft in its three main bearings." },
+      { "texto": "Slide the camshaft into the block." },
+      { "texto": "Line up the marks on the gears." },
+      { "texto": "Insert piston and rod, and close the cap." },
+      { "texto": "Fit tappets, springs and valves in the block." },
+      { "texto": "Bolt on the flywheel with its magnets." },
+      { "texto": "Lay the gasket." },
+      { "texto": "Tighten the head screws in sequence." },
+      { "texto": "Screw in the spark plug." },
+      { "texto": "Fit the carburetor." }
+    ],
+    "eco": [
+      { "texto": "Set down the machined block." },
+      { "texto": "Place the bearing shells by size." },
+      { "texto": "Fit the crankshaft in its four main bearings." },
+      { "texto": "Insert piston and rod, and close the cap." },
+      { "texto": "Bolt on the flywheel in its only position." },
+      { "texto": "Lay the gasket." },
+      { "texto": "Fit the head with the valves already installed." },
+      { "texto": "Set the two camshafts in place." },
+      { "texto": "Time and tension the belt." },
+      { "texto": "Fit spark plug and coil." },
+      { "texto": "Fit injector and turbo." }
+    ]
+  },
+
+  "linea": [
+    { "que": "Complete engine", "tiempos": [["Single bench"], ["Moving line"]] },
+    { "que": "Flywheel magneto", "tiempos": [["Single bench"], ["Moving line"], ["A year later"]] },
+    { "que": "Transmission", "tiempos": [["Single bench"], ["Moving line"]] }
+  ],
+
+  "cifras": [
+    ["Cylinders"],
+    ["Displacement", "2.9 L", "1.0 L"],
+    ["Bore × stroke", "95.25 × 101.6 mm", "71.9 × 82.0 mm"],
+    ["Compression", "4.5 : 1"],
+    ["Power"],
+    ["Power per liter"],
+    ["Power per cylinder"],
+    ["Main bearings"],
+    ["Main moving parts"]
+  ],
+
+  "bielas": [
+    ["Center distance", "177.8 mm"],
+    ["Piston pin", "18.8 mm"],
+    ["Crankpin", "31.7 mm", "40 mm (assumed)"],
+    ["Bearing fit", "Scraped by hand", "Interchangeable shell"],
+    ["Mass of the model"]
+  ],
+
+  "control": [
+    ["Big-end bore", "Ø44 +0.016 / 0", "Air gauge, with the cap torqued", "2.0 µm"],
+    ["Small-end bore", "Ø20.015 ±0.005", "Air gauge", "1.25 µm"],
+    ["Small-end position", "Ø0.05 to A", "Coordinate measuring machine", "Not applicable"],
+    ["Bore parallelism", "Ø0.02 to A", "Coordinate measuring machine", "Not applicable"]
+  ],
+
+  "conclusion": [
+    "Ford cut engine assembly from 594 to 226 minutes by reorganizing the work: the part started moving to the person, and each person repeated a few operations.",
+    "Precision came next. In the Model T, the final bearing fit depended on whoever scraped it. An interchangeable shell needs that fit to be solved already in the part and its inspection.",
+    "The EcoBoost has more moving parts than the Model T, 33 against 26, and it still combines functions where it can: the manifold is part of the head, and the flywheel replaces the balance shaft. The difficulty did not disappear. It moved from the assembly bench to the process that makes each part."
+  ]
+}

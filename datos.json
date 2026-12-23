@@ -1,0 +1,212 @@
+{
+  "fuentes": {
+    "motorT": ["Wikipedia, motor del Ford T", "https://en.wikipedia.org/wiki/Ford_Model_T_engine"],
+    "autoT": ["Wikipedia, Ford T", "https://en.wikipedia.org/wiki/Ford_Model_T"],
+    "catalogo": ["Catálogo del Ford T, 1908", "https://ophelia.sdsu.edu:8443/henryford_org/03-23-2014/exhibits/showroom/1908/specs.html"],
+    "manual": ["Manual del Ford T, 1919", "https://www.gutenberg.org/cache/epub/46206/pg46206-images.html"],
+    "page": ["Pagé, The Model T Ford Car, 1917", "https://archive.org/stream/modeltfordcarit00paggoog/modeltfordcarit00paggoog_djvu.txt"],
+    "medidas": ["Enciclopedia del Ford T, medidas del motor", "https://www.fordmodelt.net/e.php"],
+    "curso": ["Curso de instrucción de Ford", "https://www.mtfca.com/books/ford.htm"],
+    "central": ["Model T Central, motor", "https://www.modeltcentral.com/Model-T-Ford-Engine-Specifications.html"],
+    "electrico": ["Model T Central, sistema eléctrico", "https://www.modeltcentral.com/Model-T-Ford-Electrical-Specifications.html"],
+    "engineLabs": ["EngineLabs, Historic Engines", "https://www.enginelabs.com/engine-tech/engine/historic-engines-the-ford-model-t/"],
+    "potter": ["Construction Physics, B. Potter", "https://www.construction-physics.com/p/ford-and-the-birth-of-the-model-t"],
+    "hojaFord": ["Hoja técnica oficial de Ford, 2012", "https://www.newtonnet.co.uk/fiesta/Ford%201L%20Ecoboost%20Tech%20Specs%20EU%20(2012).pdf"],
+    "wards14": ["WardsAuto, entrevista al ingeniero jefe", "https://www.wardsauto.com/news/archive-wards-ford-s-3-cyl-ecoboost-delivers-the-goods/784942/"],
+    "ttac": ["The Truth About Cars, análisis técnico", "https://www.thetruthaboutcars.com/2014/10/deep-dive-ford-1-0l-ecoboost/"],
+    "wikiEco": ["Wikipedia, motores EcoBoost", "https://en.wikipedia.org/wiki/Ford_EcoBoost_engine"],
+    "reviewer": ["Motor Reviewer, 1.0 EcoBoost", "https://www.motorreviewer.com/engine.php?engine_id=131"],
+    "ks": ["Pistones Kolbenschmidt, repuesto", "https://www.lymmengineparts.co.uk/ford-ecoboost-set-pistons-41949600"],
+    "pec": ["Bielas PEC, repuesto", "https://www.burtonpower.com/forged-piston-rod-kit-71-9mm-ford-1-0-ecoboost-k9527dakh.html"],
+    "kit": ["Juego de reparación del 1.0 EcoBoost", "https://www.lymmengineparts.co.uk/ford-ecoboost-engine-rebuild-kit"],
+    "cometic": ["Junta Cometic, repuesto", "https://www.cometic.com/applications/automotive/ford/ecosport/2019"]
+  },
+
+  "ui": {
+    "coma": ",",
+    "t": "Ford T",
+    "eco": "EcoBoost",
+    "min": "min",
+    "y": "y",
+    "sin3d": "Este navegador no puede mostrar gráficos 3D. El resto de la página funciona igual.",
+    "falla": "No se pudo cargar {a}. Se muestra la forma provisional.",
+    "paso": "Paso {a} de {b}",
+    "anterior": "Anterior",
+    "siguiente": "Siguiente",
+    "terminar": "Terminar",
+    "armado": "Motor armado",
+    "listo": "Quedó listo en {a} pasos.",
+    "piezaAnterior": "Pieza anterior",
+    "piezaSiguiente": "Pieza siguiente",
+    "verTodo": "Ver todo",
+    "confirmar": "Por confirmar: {a}.",
+    "lectura": "Lectura de manufactura",
+    "pausar": "Pausar",
+    "marchar": "Poner en marcha",
+    "segundos": "{a} s",
+    "minutos": "{a} min",
+    "personas": "{a} personas",
+    "menos": "{a} personas menos para la misma producción."
+  },
+
+  "piezas": [
+    {
+      "id": "bloque", "nombre": "Bloque",
+      "t": { "material": "Hierro fundido", "texto": "Los cuatro cilindros y la parte alta del cárter salen de una sola colada.", "fuentes": ["motorT", "central"] },
+      "eco": { "material": "Hierro fundido, cubierta abierta", "texto": "Paredes de cilindro de 6 mm y agua hasta el borde superior.", "fuentes": ["hojaFord", "ttac", "reviewer"] },
+      "cambio": "Fundir todo junto elimina uniones y armado. El moderno conserva la idea y la lleva a paredes finas, donde un pequeño corrimiento del molde ya es un rechazo."
+    },
+    {
+      "id": "culata", "nombre": "Culata",
+      "t": { "material": "Hierro fundido", "texto": "Una tapa desmontable, sujeta con 15 tornillos y sin partes móviles adentro.", "fuentes": ["motorT", "manual"] },
+      "eco": { "material": "Aluminio", "texto": "Aloja las válvulas y trae el múltiple de escape integrado y refrigerado por agua.", "fuentes": ["hojaFord", "ttac", "wards14"] },
+      "cambio": "Integrar el múltiple quita una pieza, una junta y sus tornillos. A cambio, toda la dificultad queda en una sola fundición."
+    },
+    {
+      "id": "junta", "nombre": "Junta de culata",
+      "t": { "material": "Cobre y amianto", "texto": "Sella la unión entre el bloque y la culata desmontable.", "fuentes": ["page"] },
+      "eco": { "material": "Acero en tres capas (repuesto)", "texto": "Tiene que sellar también la camisa de agua, que llega abierta hasta arriba.", "fuentes": ["cometic", "reviewer"], "confirmar": "cómo es la junta original de fábrica" },
+      "cambio": "Una junta solo sella si las dos caras son planas. La planitud es la tolerancia geométrica que manda en esta unión."
+    },
+    {
+      "id": "piston", "nombre": "Pistón",
+      "t": { "material": "Hierro fundido", "texto": "La falda mide entre 95,20 y 95,22 mm, para un cilindro de 95,25 mm.", "fuentes": ["central", "medidas"], "confirmar": "la holgura con el cilindro; las fuentes van de 0,03 a 0,10 mm" },
+      "eco": { "material": "Aluminio", "texto": "Lleva un recubrimiento de baja fricción y un tazón de 43 mm en la cabeza.", "fuentes": ["reviewer", "ks"], "confirmar": "la holgura con el cilindro" },
+      "cambio": "A igual volumen, el hierro pesa más del doble que el aluminio. Un pistón liviano permite girar más rápido, pero suma un proceso: aplicar y controlar el recubrimiento."
+    },
+    {
+      "id": "aros", "nombre": "Aros",
+      "t": { "material": "Tres por pistón", "texto": "Dos van arriba del perno y uno abajo, en ranuras de 6,35 mm de alto.", "fuentes": ["page", "medidas"], "confirmar": "el material" },
+      "eco": { "material": "Tres por pistón", "texto": "Miden 1,0, 1,2 y 2,0 mm de alto: mucho más finos que los del Ford T.", "fuentes": ["ks"], "confirmar": "el material" },
+      "cambio": "Cada aro va en su ranura. Confundirlos es un error típico que evita un dispositivo a prueba de errores."
+    },
+    {
+      "id": "biela", "nombre": "Biela",
+      "t": { "material": "Acero al vanadio forjado", "texto": "Mide 177,8 mm entre centros. Un tornillo aprieta el perno, y al girar salpica el aceite del cárter: no hay bomba.", "fuentes": ["page", "curso", "engineLabs"] },
+      "eco": { "material": "Forjada", "texto": "Mide 137 mm entre centros y trabaja con un perno de 20 mm.", "fuentes": ["reviewer", "pec", "ks"], "confirmar": "cómo se separa la tapa" },
+      "cambio": "La distancia entre los dos agujeros y su paralelismo definen si el pistón trabaja derecho. Por eso son las cotas críticas del plano que está más abajo."
+    },
+    {
+      "id": "cojinetes", "nombre": "Cojinetes",
+      "t": { "material": "Babbitt (metal blanco)", "texto": "Se cuela sobre la pieza. Después se marca con azul de Prusia y se raspa hasta que ajusta.", "fuentes": ["central", "manual", "page"] },
+      "eco": { "material": "Casquillos", "texto": "Medias lunas que se compran hechas y se colocan en su alojamiento.", "fuentes": ["kit"], "confirmar": "el material y el espesor" },
+      "cambio": "Raspar depende de la mano del operario. Un casquillo intercambiable traslada esa precisión a la pieza comprada y a su control."
+    },
+    {
+      "id": "ciguenal", "nombre": "Cigüeñal",
+      "t": { "material": "Acero al vanadio forjado", "texto": "Tres bancadas para cuatro cilindros, con muñones rectificados de 31,7 mm.", "fuentes": ["catalogo", "medidas"] },
+      "eco": { "material": "Hierro fundido", "texto": "Seis contrapesos y cuatro bancadas para tres cilindros.", "fuentes": ["hojaFord"] },
+      "cambio": "Más apoyos y contrapesos permiten más carga y velocidad, con más muñones para rectificar y medir."
+    },
+    {
+      "id": "arbol", "nombre": "Árbol de levas",
+      "t": { "material": "Acero al vanadio forjado", "texto": "Uno solo, dentro del bloque, con sus ocho levas en la misma pieza.", "fuentes": ["catalogo", "page"] },
+      "eco": { "material": "Por confirmar", "texto": "Dos, arriba de la culata, cada uno con su avance variable.", "fuentes": ["hojaFord"], "confirmar": "el material" },
+      "cambio": "Hacer las levas y el eje en una sola pieza fija el calado para siempre: no hay nada que armar mal. Con dos árboles aparece una puesta a punto entre ellos."
+    },
+    {
+      "id": "distribucion", "nombre": "Distribución",
+      "t": { "material": "Engranajes", "texto": "El del árbol tiene el doble de tamaño que el del cigüeñal. Se alinean por sus marcas.", "fuentes": ["page", "manual"], "confirmar": "el número de dientes (se dibujan 24 y 48)" },
+      "eco": { "material": "Correa bañada en aceite", "texto": "Fue la primera en un motor Ford a gasolina. Desde 2019 se usa cadena.", "fuentes": ["hojaFord", "wards14", "wikiEco"] },
+      "cambio": "Si se arma un diente corrido, el motor no funciona bien. La marca de calado es una característica crítica del proceso."
+    },
+    {
+      "id": "valvulas", "nombre": "Válvulas",
+      "t": { "material": "Dos por cilindro", "texto": "Van dentro del bloque y se abren 5,6 mm hacia arriba. Entre taqué y válvula queda un juego de 0,4 a 0,8 mm.", "fuentes": ["medidas", "manual"], "confirmar": "el material" },
+      "eco": { "material": "Cuatro por cilindro", "texto": "La leva las empuja en forma directa, a través de un taqué macizo.", "fuentes": ["hojaFord", "reviewer"], "confirmar": "las medidas y la alzada" },
+      "cambio": "Cuatro válvulas dejan pasar más aire, pero suman asientos, guías y resortes por cada cilindro."
+    },
+    {
+      "id": "bujia", "nombre": "Encendido",
+      "t": { "material": "Bujía y magneto", "texto": "El magneto del volante alimenta cuatro bobinas que producen la chispa.", "fuentes": ["electrico"] },
+      "eco": { "material": "Bujía y bobina", "texto": "La computadora del motor decide el instante de la chispa y vigila la detonación en cada cilindro.", "fuentes": ["hojaFord"], "confirmar": "el tipo de bobina" },
+      "cambio": "El ajuste pasó de las manos del conductor al software. En planta, eso cambia una regulación por una prueba eléctrica."
+    },
+    {
+      "id": "aire", "nombre": "Aire y combustible",
+      "t": { "material": "Carburador de flotador", "texto": "El motor aspira la mezcla por su cuenta, a presión atmosférica.", "fuentes": ["catalogo", "manual"] },
+      "eco": { "material": "Turbo e inyección directa", "texto": "El turbo gira hasta 248.000 rpm y cada inyector reparte la gasolina por seis agujeros.", "fuentes": ["ttac", "hojaFord"] },
+      "cambio": "Un rotor a esa velocidad exige balanceo fino. Es una pieza que Ford compra a un proveedor (Continental), no que fabrica."
+    },
+    {
+      "id": "volante", "nombre": "Volante",
+      "t": { "material": "Hierro con imanes", "texto": "Lleva 16 imanes en V que forman el magneto. Fue lo primero que Ford armó en una línea en movimiento.", "fuentes": ["electrico", "potter"] },
+      "eco": { "material": "Acero (por confirmar)", "texto": "Está desbalanceado a propósito para ahorrar el eje de balance.", "fuentes": ["wards14", "ttac"], "confirmar": "el material y la forma real del desbalance" },
+      "cambio": "En los dos motores el volante hace un trabajo extra. Combinar funciones es la forma más directa de bajar el número de piezas."
+    }
+  ],
+
+  "modelos": {
+    "t": { "biela": [["modelos/t-biela.stl"], ["modelos/t-tapa.stl", "modelos/t-bulones.stl"]] },
+    "eco": { "biela": [["modelos/eco-biela.stl"], ["modelos/eco-tapa.stl", "modelos/eco-bulones.stl"]] }
+  },
+
+  "armado": {
+    "t": [
+      { "piezas": ["bloque"], "texto": "Apoyar el bloque ya mecanizado." },
+      { "piezas": ["cojinetes"], "texto": "Raspar el babbitt hasta que ajuste." },
+      { "piezas": ["ciguenal"], "texto": "Montar el cigüeñal en sus tres bancadas." },
+      { "piezas": ["arbol"], "texto": "Meter el árbol de levas en el bloque." },
+      { "piezas": ["distribucion"], "texto": "Alinear las marcas de los engranajes." },
+      { "piezas": ["piston", "aros", "biela"], "texto": "Entrar pistón y biela, y cerrar la tapa." },
+      { "piezas": ["valvulas"], "texto": "Colocar taqués, resortes y válvulas en el bloque." },
+      { "piezas": ["volante"], "texto": "Atornillar el volante con sus imanes." },
+      { "piezas": ["junta"], "texto": "Apoyar la junta." },
+      { "piezas": ["culata"], "texto": "Apretar los tornillos de la culata en orden." },
+      { "piezas": ["bujia"], "texto": "Enroscar la bujía." },
+      { "piezas": ["aire"], "texto": "Montar el carburador." }
+    ],
+    "eco": [
+      { "piezas": ["bloque"], "texto": "Apoyar el bloque ya mecanizado." },
+      { "piezas": ["cojinetes"], "texto": "Colocar los casquillos según su medida." },
+      { "piezas": ["ciguenal"], "texto": "Montar el cigüeñal en sus cuatro bancadas." },
+      { "piezas": ["piston", "aros", "biela"], "texto": "Entrar pistón y biela, y cerrar la tapa." },
+      { "piezas": ["volante"], "texto": "Atornillar el volante en su única posición." },
+      { "piezas": ["junta"], "texto": "Apoyar la junta." },
+      { "piezas": ["culata", "valvulas"], "texto": "Montar la culata con las válvulas ya puestas." },
+      { "piezas": ["arbol"], "texto": "Apoyar los dos árboles de levas." },
+      { "piezas": ["distribucion"], "texto": "Calar y tensar la correa." },
+      { "piezas": ["bujia"], "texto": "Colocar bujía y bobina." },
+      { "piezas": ["aire"], "texto": "Montar inyector y turbo." }
+    ]
+  },
+
+  "linea": [
+    { "que": "Motor completo", "tiempos": [["En un puesto", 594], ["En línea", 226]] },
+    { "que": "Magneto del volante", "tiempos": [["En un puesto", 20], ["En línea", 13], ["Un año después", 5]] },
+    { "que": "Transmisión", "tiempos": [["En un puesto", 18], ["En línea", 9]] }
+  ],
+
+  "cifras": [
+    ["Cilindros", "4", "3", ["catalogo", "hojaFord"]],
+    ["Cilindrada", "2,9 L", "1,0 L", ["motorT", "hojaFord"]],
+    ["Diámetro × carrera", "95,25 × 101,6 mm", "71,9 × 82,0 mm", ["motorT", "hojaFord"]],
+    ["Compresión", "4,5 : 1", "10 : 1", ["medidas", "hojaFord"]],
+    ["Potencia", "20 hp", "123 hp", ["catalogo", "hojaFord"]],
+    ["Potencia por litro", "7 hp", "123 hp", []],
+    ["Potencia por cilindro", "5 hp", "41 hp", []],
+    ["Bancadas del cigüeñal", "3", "4", ["page", "hojaFord"]],
+    ["Piezas móviles principales", "26", "33", []]
+  ],
+
+  "bielas": [
+    ["Distancia entre centros", "177,8 mm", "137 mm"],
+    ["Perno del pistón", "18,8 mm", "20 mm"],
+    ["Muñón del cigüeñal", "31,7 mm", "40 mm (supuesto)"],
+    ["Ajuste del cojinete", "Raspado a mano", "Casquillo intercambiable"],
+    ["Masa del modelo", "745 g", "374 g"]
+  ],
+
+  "control": [
+    ["Agujero grande", "Ø44 +0,016 / 0", "Calibre neumático, con la tapa apretada", "2,0 µm"],
+    ["Agujero chico", "Ø20,015 ±0,005", "Calibre neumático", "1,25 µm"],
+    ["Posición del agujero chico", "Ø0,05 respecto de A", "Máquina de medir por coordenadas", "No aplica"],
+    ["Paralelismo entre agujeros", "Ø0,02 respecto de A", "Máquina de medir por coordenadas", "No aplica"]
+  ],
+
+  "conclusion": [
+    "Ford bajó el armado del motor de 594 a 226 minutos al reorganizar el trabajo: la pieza empezó a ir hacia la persona, y cada una repetía pocas operaciones.",
+    "El paso siguiente fue la precisión. En el Ford T, el ajuste final del cojinete dependía de quien lo raspaba. Un casquillo intercambiable exige que ese ajuste ya venga resuelto en la pieza y en su control.",
+    "El EcoBoost tiene más piezas móviles que el Ford T, 33 contra 26, y aun así combina funciones donde puede: el múltiple es parte de la culata y el volante reemplaza al eje de balance. La dificultad no desapareció. Pasó del puesto de armado al proceso que fabrica cada pieza."
+  ]
+}
