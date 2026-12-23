@@ -44,6 +44,9 @@ header p { flex: 1 1 340px; max-width: 62ch; font-size: 15px; line-height: 1.4; 
 .oculto { opacity: 0; }
 #aviso { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--tinta); color: #fff; padding: 8px 16px; }
 #aviso:empty { display: none; }
+/* Hasta el primer cuadro dibujado: cartel al centro y rótulos escondidos. */
+.cargando #aviso { bottom: 50%; transform: translate(-50%, 50%); width: max-content; max-width: 90%; padding: 14px 24px; font-size: 18px; font-weight: 600; text-align: center; }
+.cargando #rotulos, .cargando #lineas { visibility: hidden; }
 
 #lineas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #lineas line { stroke-width: 1.4; }

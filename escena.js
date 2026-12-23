@@ -88,6 +88,7 @@ const nodos = vistas.flatMap((v) => v.motor.nodos);
 
 // Piezas de CAD: datos.json indica qué STL (en mm) reemplaza a cada malla. Si un
 // archivo falta, queda la forma dibujada por código y se avisa.
+let fallo = false;
 async function cargarCad() {
   const cargador = new STLLoader(), tareas = [];
   for (const v of vistas) {
@@ -100,6 +101,7 @@ async function cargarCad() {
           malla.geometry.dispose();
           malla.geometry = toCreasedNormals(geo, 0.6);
         }).catch((e) => {
+          fallo = true;
           console.error(`No se pudo cargar ${archivo}`, e);
           aviso.textContent = txt('falla', archivo);
         }));
@@ -312,6 +314,10 @@ function cuadro(ahora) {
     gl.render(v.s, v.camara);
   }
   ubicarRotulos(libre);
+  if (escena.classList.contains('cargando')) {
+    escena.classList.remove('cargando');
+    if (!fallo) aviso.textContent = '';
+  }
   cuidarFluidez(ahora);
 }
 
@@ -480,8 +486,13 @@ addEventListener('keydown', (e) => {
 
 // ---------- Entrada: arranca armado y se abre pieza por pieza ----------
 
-aviso.textContent = '';
 await cargarCad();
+// Prepara los materiales sin congelar la página. Si algo falla o demora, se
+// preparan igual al dibujar el primer cuadro.
+await Promise.race([
+  Promise.all(vistas.map((v) => gl.compileAsync(v.s, v.camara))).catch(() => {}),
+  new Promise((r) => { setTimeout(r, 10000); }),
+]);
 // En una pantalla angosta el motor abierto queda muy chico: ahí arranca armado.
 S.separar = $('#separar').value = escena.clientWidth < 700 ? 0 : 100;
 if (quieto) nodos.forEach((n) => { n.e = S.separar / 100; });
